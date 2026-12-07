@@ -1,0 +1,6 @@
+{
+  "name": "영양교육 지도안·루브릭 코치",
+  "description": "영양교육 지도안 점검·루브릭 초안 작성 및 AI 안내 챗봇 서비스",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

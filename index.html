@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>영양교육 지도안·루브릭 코치</title>
+<meta name="description" content="영양교육 지도안 점검·루브릭 초안 작성 및 AI 안내 챗봇 서비스">
+<meta property="og:title" content="영양교육 지도안·루브릭 코치">
+<meta property="og:description" content="영양교육 지도안 점검·루브릭 초안 작성 및 AI 안내 챗봇 서비스">
+<meta property="og:type" content="website">
+<style>
+:root{--bg:#f3f6fa;--card:#fff;--ink:#1f2937;--sub:#5b6776;--line:#d5deea;--pri:#1d4f91;--pri2:#e7effa;--bt:#fff;--g:#23805a;--gl:#e2f4ea;--ol:#fff1d6;--rl:#fde3e1;--r:#c0392b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101820;--card:#18232e;--ink:#e8eef5;--sub:#a2afbd;--line:#2c3b4a;--pri:#7db1f0;--pri2:#1c2b3d;--bt:#0e1722;--g:#6fcf9f;--gl:#1d3a2c;--ol:#3b3220;--rl:#3d2624;--r:#f0968a}}
+:root[data-theme="dark"]{--bg:#101820;--card:#18232e;--ink:#e8eef5;--sub:#a2afbd;--line:#2c3b4a;--pri:#7db1f0;--pri2:#1c2b3d;--bt:#0e1722;--g:#6fcf9f;--gl:#1d3a2c;--ol:#3b3220;--rl:#3d2624;--r:#f0968a}
+html{font-size:15px;scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.7 "Pretendard","Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif}
+main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.6rem;margin:10px 0 4px}
+h2{font-size:1.08rem;margin:0 0 14px;color:var(--pri);border-left:4px solid var(--pri);padding-left:10px;line-height:1.3}
+.sub{color:var(--sub);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;margin-bottom:16px}
+label{display:block;font-size:.85rem;color:var(--sub);margin:12px 0 4px}
+input,textarea,select{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+textarea{resize:vertical;min-height:64px}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--pri);outline-offset:0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{padding:4px;text-align:left;vertical-align:top;font-size:.87rem}
+th{color:var(--sub);font-weight:600}
+button{font:inherit;cursor:pointer;border:1px solid var(--pri);background:var(--pri);color:var(--bt);border-radius:6px;padding:8px 16px}
+button.ghost{background:transparent;color:var(--pri)}
+button.o{background:var(--g);border-color:var(--g);color:var(--bt)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.item{border-radius:8px;padding:9px 14px;margin:6px 0;font-size:.93rem}
+.ok{background:var(--gl)}.warn{background:var(--ol)}.err{background:var(--rl)}
+.score{font-size:2rem;font-weight:700;color:var(--g)}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.case{border:1px solid var(--line);border-radius:8px;padding:12px;font-size:.87rem}
+.case b{display:block;margin-bottom:4px}
+.tag{font-size:.75rem;color:var(--sub);font-weight:400}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.ut{background:var(--pri2);font-size:.8rem}
+.ut div,.gh .in{max-width:1000px;margin:0 auto;padding:4px 16px;display:flex;justify-content:flex-end;align-items:center;gap:6px}
+.ut button{padding:1px 8px;font-size:.8rem;background:var(--card);color:var(--ink);border-color:var(--line)}
+.gh{background:var(--card);border-bottom:1px solid var(--line)}
+.gh .in{justify-content:space-between;padding:12px 16px;flex-wrap:wrap}
+.logo{font-size:1.25rem;font-weight:800;color:var(--pri)}.logo small{font-weight:400;color:var(--sub);font-size:.75rem;margin-left:6px}
+.gh nav button{background:none;border:0;color:var(--ink);padding:6px 10px;border-radius:0;font-weight:600}
+.gh nav button:hover{color:var(--pri);box-shadow:inset 0 -3px var(--pri)}
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#1b4a86,#2a78b8);color:#fff;text-align:center;padding:54px 20px 48px}
+.hero h1{font-size:clamp(1.6rem,5vw,2.4rem);margin:0 0 8px}
+.hero p{margin:0 auto 22px;opacity:.92}
+.srch{display:flex;max-width:520px;margin:0 auto 12px;background:#fff;border-radius:8px;padding:5px}
+.srch input{border:0;background:transparent;color:#1f2937;outline:0}
+.srch button{background:#f29c38;border-color:#f29c38;color:#1f2937;font-weight:700;white-space:nowrap}
+.chips button{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:99px;padding:2px 12px;font-size:.82rem;margin:3px}
+.food{position:absolute;font-size:2.1rem;animation:bob 8s ease-in-out infinite;opacity:.95;pointer-events:none}
+@keyframes bob{50%{transform:translateY(-7px) rotate(4deg)}}
+@media(prefers-reduced-motion:reduce){.food,.bob{animation:none}}
+@media(max-width:640px){.food.x{display:none}}
+.bob{display:inline-block;animation:bob 8s ease-in-out infinite}
+.sec{max-width:1000px;margin:0 auto;padding:30px 16px 0}
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.tile{display:block;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:16px;line-height:1.5}
+.tile:hover{border-color:var(--pri)}
+.tile i{font-style:normal;display:inline-flex;width:42px;height:42px;border-radius:50%;background:var(--pri2);align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:8px}
+.tile b{display:block;color:var(--pri)}.tile span{font-size:.85rem;color:var(--sub)}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;text-align:center}
+.stat b{display:block;font-size:1.7rem;color:var(--pri)}.stat span{font-size:.82rem;color:var(--sub)}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.g2 .card{margin:0}
+.nl{list-style:none;margin:0;padding:0}.nl li{padding:8px 0;border-bottom:1px solid var(--line);font-size:.93rem}.nl li:last-child{border:0}
+.nl em{font-style:normal;background:var(--pri2);color:var(--pri);font-size:.72rem;font-weight:700;padding:1px 7px;border-radius:99px;margin-right:6px}
+details{border-bottom:1px solid var(--line);padding:10px 0}summary{cursor:pointer;font-weight:600}details p{margin:8px 0 0;color:var(--sub);font-size:.93rem}
+.auth{max-width:420px;margin:0 auto 16px}
+.tabs{display:flex;margin-bottom:8px;border-bottom:1px solid var(--line)}
+.tabs button,.tabs button.ghost{flex:1;background:none;border:0;border-bottom:3px solid transparent;border-radius:0;color:var(--sub);padding:8px}
+.tabs button:not(.ghost){color:var(--pri);border-bottom-color:var(--pri);font-weight:700}
+.gf{margin-top:40px;background:var(--card);border-top:1px solid var(--line);color:var(--sub);font-size:.8rem;text-align:center;padding:24px 16px 40px}
+@media print{.noprint,.ut,.gh{display:none}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<div class="ut noprint"><div>글자 크기 <button data-fs="14" aria-label="글자 작게">가-</button><button data-fs="15" aria-label="글자 표준">가</button><button data-fs="17" aria-label="글자 크게">가+</button></div></div>
+<header class="gh"><div class="in"><span class="logo"><span class="bob">🍎</span> 수업 도우미<small>영양교육 지도안·루브릭 서비스</small></span>
+<nav id="gnb"><button data-sc="#hero">홈</button><button data-sc="#svc">서비스 안내</button><button data-sc="#how">이용 방법</button><button data-sc="#faq">자주 묻는 질문</button><button data-go="login">로그인</button></nav></div></header>
+<div id="intro">
+<section class="hero" id="hero"><span class="food" style="left:7%;top:16%">🍎</span><span class="food x" style="left:17%;bottom:12%;animation-delay:-3s">🥕</span><span class="food" style="right:8%;top:14%;animation-delay:-5s">🥦</span><span class="food x" style="right:18%;bottom:10%;animation-delay:-2s">🍚</span><span class="food x" style="left:3%;top:52%;animation-delay:-6s">🥛</span><span class="food x" style="right:3%;top:50%;animation-delay:-4s">🐟</span>
+<h1>선생님을 위한 수업 도우미</h1>
+<p>수업을 설계하면 아이들의 식생활이 보입니다.<br>영양교육 지도안 점검부터 루브릭 초안까지 한 곳에서.</p>
+<div class="srch"><input id="q" aria-label="수업 주제" placeholder="수업 주제를 입력해 바로 시작해 보세요"><button id="qgo">지도안 시작하기</button></div>
+<div class="chips"><button data-q="균형 잡힌 식사">균형 잡힌 식사</button><button data-q="식품 표시 읽기">식품 표시 읽기</button><button data-q="올바른 손 씻기">올바른 손 씻기</button></div></section>
+<section class="sec" id="svc"><h2>서비스 안내</h2><div class="g4"><button class="tile" data-go="signup"><i>🥗</i><b>지도안 점검</b><span>시간·성취기준·평가 연계를 한 번에</span></button><button class="tile" data-go="signup"><i>📋</i><b>루브릭 생성</b><span>학습목표로 상·중·하 초안 만들기</span></button><button class="tile" data-go="signup"><i>📚</i><b>내 지도안 보관</b><span>계정별로 저장하고 다시 열기</span></button><button class="tile" data-go="signup"><i>🍎</i><b>우수 사례 참고</b><span>주제별 예시 구성 불러오기 (가정)</span></button></div></section>
+<section class="sec"><h2>서비스 한눈에 보기</h2><div class="g4"><div class="stat"><b>5가지</b><span>점검 항목</span></div><div class="stat"><b>3단계</b><span>루브릭 수준</span></div><div class="stat"><b>3건</b><span>참고 사례 (가정)</span></div><div class="stat"><b>브라우저</b><span>저장 위치</span></div></div></section>
+<section class="sec" id="how"><div class="g2"><div class="card"><h2>이용 안내</h2><ul class="nl"><li><em>안내</em>수업 실습용 데모 서비스예요.</li><li><em>안내</em>점검 결과는 참고용이며, 최종 판단은 선생님이 해요.</li><li><em>안내</em>권장 비율과 우수 사례는 (가정) 예시 값이에요.</li></ul></div>
+<div class="card"><h2>이용 방법</h2><ul class="nl"><li><em>1</em>수업 주제, 성취기준, 학습목표, 활동을 입력해요.</li><li><em>2</em>점검 결과를 보고 지도안을 직접 고쳐요.</li><li><em>3</em>루브릭을 만들고 내 지도안 목록에 저장해요.</li></ul></div></div></section>
+<section class="sec" id="faq"><h2>자주 묻는 질문</h2><div class="card">
+<details><summary>점검은 AI가 하나요?</summary><p>현재 버전은 키워드와 비율 규칙으로 살펴보는 참고용이에요. AI 점검은 서버 연동이 필요해서 다음 단계로 남겨 두었어요.</p></details>
+<details><summary>입력한 지도안은 어디에 저장되나요?</summary><p>이 브라우저(localStorage)에만 저장돼요. 서버로 전송되지 않고, 다른 기기에서는 볼 수 없어요.</p></details>
+<details><summary>점검 기준은 어디서 온 건가요?</summary><p>도입·전개·정리 권장 비율은 (가정) 값이에요. 교육과정 원문 기준이 아니니 수업 맥락에 맞게 판단해 주세요.</p></details></div></section>
+<section class="sec" id="authsec"><h2>로그인 · 회원가입</h2><div class="card auth">
+<div class="tabs"><button id="tabL">로그인</button><button id="tabS" class="ghost">회원가입</button></div>
+<div id="nameW" style="display:none"><label>이름(닉네임)</label><input id="nm" autocomplete="nickname"></div>
+<label>이메일</label><input id="em" type="email" autocomplete="email">
+<label>비밀번호 (6자 이상)</label><input id="pw" type="password" autocomplete="current-password">
+<div class="bar"><button id="go" style="width:100%"><span id="sub">로그인</span></button></div>
+<p id="amsg" style="color:var(--r);font-size:13px;margin:8px 0 0"></p>
+<p class="sub" style="font-size:12px;margin:8px 0 0">수업 실습용 데모예요. 계정은 이 브라우저에만 저장되며, 실제 서비스에는 서버 인증이 필요해요.</p></div></section>
+<footer class="gf"><b>수업 도우미</b> 영양교육 지도안·루브릭 서비스<br>수업 실습용 MVP · 문의처: (가정) 학과 또는 담당자 연락처<br>본 서비스는 교육부·한국교육학술정보원 등 공공기관과 무관한 수업 실습용 서비스예요.<br>이용약관 · 개인정보 처리 안내 (가정) · Copyright ⓒ 수업 도우미</footer>
+</div>
+<main id="app" hidden>
+<div class="top noprint"><span id="who" class="sub" style="margin:0"></span><button class="ghost" id="logout">로그아웃</button></div>
+<h1>영양교육 수업 도우미</h1>
+<p class="sub">설계는 내가, 점검은 코치가. 지도안을 입력하면 규칙 기반으로 시간·성취기준·평가 연계를 점검하고 루브릭 초안을 만들어 줘요.</p>
+
+<section class="card">
+<h2>① 지도안 입력</h2>
+<div class="row">
+<div><label>수업 주제</label><input id="topic" placeholder="예: 균형 잡힌 식사"></div>
+<div><label>총 수업 시간(분)</label><input id="total" type="number" min="1" value="40"></div>
+</div>
+<label>성취기준 (교육과정 원문을 붙여넣으세요)</label>
+<textarea id="std" placeholder="성취기준을 입력"></textarea>
+<label>학습목표 (한 줄에 하나씩)</label>
+<textarea id="goals" placeholder="예: 식품군을 분류할 수 있다."></textarea>
+<label>수업 활동</label>
+<div class="wrap"><table><thead><tr><th>단계</th><th>활동 내용</th><th>분</th><th>평가 방법</th><th></th></tr></thead><tbody id="acts"></tbody></table></div>
+<div class="bar noprint"><button class="ghost" id="addAct">+ 활동 추가</button><button class="ghost" id="sample">예시 불러오기 (가정)</button></div>
+</section>
+
+<section class="card">
+<h2>② 점검 결과</h2>
+<div class="bar noprint" style="margin:0 0 8px"><button class="o" id="run">지도안 점검하기</button></div>
+<div id="out" class="sub">점검 버튼을 눌러 보세요.</div>
+</section>
+
+<section class="card">
+<h2>③ 루브릭 초안</h2>
+<div class="bar noprint" style="margin:0 0 8px"><button id="mkRub">학습목표로 루브릭 생성</button><button class="ghost" id="chkRub">기준 일관성 점검</button></div>
+<div class="wrap"><table id="rub"></table></div>
+<div id="rubOut"></div>
+</section>
+
+<section class="card noprint">
+<h2>④ 우수 사례 참고 <span class="tag">(가정) 예시 데이터</span></h2>
+<div class="cases" id="cases"></div>
+</section>
+
+<section class="card noprint">
+<h2>⑤ 저장 · 출력</h2>
+<div class="bar" style="margin-top:0"><button id="save">브라우저에 저장</button><button class="ghost" id="load">불러오기</button><button class="ghost" id="txt">텍스트로 내보내기</button><button class="ghost" id="prt">인쇄</button></div>
+<label>내 지도안 목록</label><div class="bar" style="margin-top:0"><select id="plans" style="flex:1;min-width:180px"></select><button class="ghost" id="del">삭제</button></div>
+<p id="msg" class="sub" style="margin:8px 0 0"></p>
+<textarea id="export" style="display:none;min-height:160px;margin-top:8px"></textarea>
+</section>
+</main>
+<script>
+const $=s=>document.querySelector(s);let KEY="nutri-coach-v2:guest";
+const STAGES=["도입","전개","정리"], EVALS=["없음","관찰","질문","활동지","수행"];
+const CASES=[
+ {t:"균형 잡힌 식사 (가정)",std:"균형 잡힌 식사의 필요성을 이해하고 하루 식단을 계획한다.",goals:"식품군을 분류할 수 있다.\n하루 식단을 계획할 수 있다.",acts:[["도입","식사 사진 보고 질문 나누기",5,"질문"],["전개","식품군 분류 카드 게임",12,"활동지"],["전개","나만의 하루 식단 계획하기",16,"수행"],["정리","모둠 발표와 되돌아보기",7,"관찰"]]},
+ {t:"식품 표시 읽기 (가정)",std:"식품 표시를 확인하여 식품을 비교하고 선택한다.",goals:"영양 표시에서 열량과 당류를 찾을 수 있다.\n두 식품을 비교하여 선택할 수 있다.",acts:[["도입","과자 포장지 관찰하기",5,"관찰"],["전개","영양 표시 빈칸 찾기 활동지",14,"활동지"],["전개","두 식품 비교하고 선택하기",14,"수행"],["정리","선택 이유 공유하기",7,"질문"]]},
+ {t:"올바른 손 씻기 (가정)",std:"위생적인 식생활 습관을 알고 실천한다.",goals:"손 씻기 6단계를 순서대로 말할 수 있다.\n식사 전 손 씻기를 실천할 수 있다.",acts:[["도입","세균 형광 시연 영상 보기",6,"질문"],["전개","손 씻기 6단계 시범과 따라 하기",15,"수행"],["전개","실천 약속 카드 쓰기",12,"활동지"],["정리","실천 다짐 나누기",7,"관찰"]]}];
+let acts=[];
+function addRow(a=["도입","","", "없음"]){acts.push(a);drawActs()}
+function drawActs(){
+ $("#acts").innerHTML=acts.map((a,i)=>`<tr>
+ <td><select data-i="${i}" data-k="0">${STAGES.map(s=>`<option ${s==a[0]?"selected":""}>${s}</option>`).join("")}</select></td>
+ <td><input data-i="${i}" data-k="1" value="${esc(a[1])}"></td>
+ <td style="width:70px"><input type="number" min="0" data-i="${i}" data-k="2" value="${a[2]}"></td>
+ <td style="width:100px"><select data-i="${i}" data-k="3">${EVALS.map(s=>`<option ${s==a[3]?"selected":""}>${s}</option>`).join("")}</select></td>
+ <td><button class="ghost" data-del="${i}">✕</button></td></tr>`).join("")}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}
+$("#acts").addEventListener("input",e=>{const d=e.target.dataset;if(d.i!==undefined)acts[d.i][d.k]=e.target.value});
+$("#acts").addEventListener("click",e=>{if(e.target.dataset.del!==undefined){acts.splice(e.target.dataset.del,1);drawActs()}});
+$("#addAct").onclick=()=>addRow();
+function load(c){$("#topic").value=c.t.replace(/ \(가정\)/,"");$("#std").value=c.std;$("#goals").value=c.goals;acts=c.acts.map(a=>a.slice());drawActs()}
+$("#sample").onclick=()=>load(CASES[0]);
+$("#cases").innerHTML=CASES.map((c,i)=>`<div class="case"><b>${c.t}</b>${c.goals.split("\n")[0]}<div class="bar"><button class="ghost" data-c="${i}">이 구성 불러오기</button></div></div>`).join("");
+$("#cases").onclick=e=>{if(e.target.dataset.c!==undefined)load(CASES[e.target.dataset.c])};
+
+function goals(){return $("#goals").value.split("\n").map(s=>s.trim()).filter(Boolean)}
+function run(){
+ const total=+$("#total").value||0,L=[],A=acts.filter(a=>a[1]||+a[2]),G=goals(),std=$("#std").value.trim();
+ const add=(lv,t,m)=>L.push({lv,t,m});
+ const sum=A.reduce((s,a)=>s+(+a[2]||0),0);
+ sum===total?add("ok","시간 합계",`활동 합계 ${sum}분이 총 수업 시간과 같아요.`):add("err","시간 합계",`활동 합계 ${sum}분 ≠ 총 ${total}분. ${Math.abs(total-sum)}분을 ${sum<total?"채우거나":"줄여"} 주세요.`);
+ const rng={"도입":[5,20],"전개":[60,85],"정리":[5,20]};
+ STAGES.forEach(s=>{const m=A.filter(a=>a[0]==s).reduce((x,a)=>x+(+a[2]||0),0),p=total?Math.round(m/total*100):0,[lo,hi]=rng[s];
+  (p>=lo&&p<=hi)?add("ok",`${s} 비중`,`${s} ${m}분(${p}%)은 권장 범위 ${lo}~${hi}% (가정)에 들어와요.`):add("warn",`${s} 비중`,`${s} ${m}분(${p}%)은 권장 범위 ${lo}~${hi}% (가정)를 벗어나요. 시간 배분을 다시 보세요.`)});
+ if(!G.length)add("err","학습목표","학습목표를 한 줄씩 입력해 주세요.");
+ G.forEach((g,i)=>/(안다|알아본다|이해한다|느낀다|인식한다|깨닫는다|알 수 있다|이해할 수 있다)\.?$/.test(g)?add("warn",`목표 ${i+1} 행동 동사`,`“${g}”는 관찰하기 어려운 동사예요. 분류한다·비교한다·계획한다처럼 보이는 행동으로 바꿔 보세요.`):add("ok",`목표 ${i+1} 행동 동사`,`“${g}”는 관찰 가능한 형태예요.`));
+ if(std){const kw=[...new Set(std.replace(/[^가-힣A-Za-z0-9\s]/g," ").split(/\s+/).map(w=>w.replace(/(으로|에서|하여|하고|을|를|은|는|이|가|의|에|과|와|도|로|한다|있다)$/,"")).filter(w=>w.length>=2))];
+  const txt=A.map(a=>a[1]).join(" ")+" "+G.join(" "),hit=kw.filter(w=>txt.includes(w.slice(0,Math.max(2,w.length-1)))),miss=kw.filter(w=>!hit.includes(w)),r=kw.length?hit.length/kw.length:0;
+  r>=.6?add("ok","성취기준 일치",`성취기준 핵심어 ${hit.length}/${kw.length}개가 활동·목표에 반영돼요.`):add("warn","성취기준 일치",`반영이 부족한 핵심어: ${miss.join(", ")||"-"}. 해당 내용을 다루는 활동이 있는지 확인하세요.`)}
+ else add("warn","성취기준 일치","성취기준을 입력하면 일치 여부를 점검해요.");
+ const ev=A.filter(a=>a[3]!="없음").length;
+ ev>=G.length&&G.length?add("ok","평가 연계",`평가 방법이 있는 활동 ${ev}개로 목표 ${G.length}개를 확인할 수 있어요.`):add("warn","평가 연계",`평가가 있는 활동(${ev}개)이 학습목표(${G.length}개)보다 적어요. 목표마다 확인 방법을 붙여 주세요.`);
+ if(!A.some(a=>a[0]=="정리"))add("warn","정리 단계","정리 단계 활동이 없어요.");
+ const pts=L.reduce((s,x)=>s+(x.lv=="ok"?1:x.lv=="warn"?.5:0),0),sc=Math.round(pts/L.length*100);
+ $("#out").className="";$("#out").innerHTML=`<div class="score">${sc}점 <span class="sub" style="font-size:13px">(규칙 기반 점검 점수)</span></div>`+L.map(x=>`<div class="item ${x.lv}"><b>${x.lv=="ok"?"✅":x.lv=="warn"?"⚠️":"❌"} ${x.t}</b> — ${x.m}</div>`).join("")}
+$("#run").onclick=run;
+
+let rub=[];
+function drawRub(){
+ $("#rub").innerHTML=rub.length?`<thead><tr><th>평가 기준</th><th>상</th><th>중</th><th>하</th></tr></thead><tbody>`+rub.map((r,i)=>`<tr>${r.map((c,k)=>`<td><textarea data-r="${i}" data-k="${k}">${esc(c)}</textarea></td>`).join("")}</tr>`).join("")+"</tbody>":"";}
+$("#rub").addEventListener("input",e=>{const d=e.target.dataset;if(d.r!==undefined)rub[d.r][d.k]=e.target.value});
+$("#mkRub").onclick=()=>{const G=goals();if(!G.length){$("#rubOut").innerHTML='<div class="item warn">학습목표를 먼저 입력해 주세요.</div>';return}
+ rub=G.map(g=>{const c=g.replace(/(할 수 있다|한다|있다)\.?$/,"").trim();return[g,`${c}을(를) 정확하게 수행하고 그 이유를 구체적인 예와 함께 설명함`,`${c}을(를) 대부분 수행하나 이유나 예가 일부 부족함`,`${c}을(를) 교사나 친구의 도움이 있어야 일부 수행함`]});
+ drawRub();$("#rubOut").innerHTML='<div class="item ok">초안이에요. 표현은 수업 맥락에 맞게 직접 고쳐 주세요.</div>'};
+$("#chkRub").onclick=()=>{if(!rub.length){$("#rubOut").innerHTML='<div class="item warn">루브릭을 먼저 생성해 주세요.</div>';return}
+ const m=[];rub.forEach((r,i)=>{if(r.some(c=>!c.trim()))m.push(`기준 ${i+1}: 비어 있는 칸이 있어요.`);if(new Set(r.slice(1).map(c=>c.trim())).size<3)m.push(`기준 ${i+1}: 상·중·하 문장이 서로 같아요.`);
+  const ls=r.slice(1).map(c=>c.length);if(Math.max(...ls)>Math.min(...ls)*2.2)m.push(`기준 ${i+1}: 수준별 서술 길이 차이가 커서 난이도 격차가 고르지 않을 수 있어요.`);
+  if(r.slice(1).some(c=>/(매우 잘|열심히|잘함|못함)/.test(c)))m.push(`기준 ${i+1}: “잘함·못함”처럼 모호한 표현은 관찰 가능한 행동으로 바꿔 보세요.`)});
+ $("#rubOut").innerHTML=m.length?m.map(x=>`<div class="item warn">⚠️ ${x}</div>`).join(""):'<div class="item ok">✅ 기준 간 서술 형식이 일관돼요.</div>'};
+
+const snap=()=>({topic:$("#topic").value,total:$("#total").value,std:$("#std").value,goals:$("#goals").value,acts,rub});
+const say=t=>$("#msg").textContent=t;
+$("#save").onclick=()=>{try{localStorage.setItem(KEY,JSON.stringify(snap()));say("저장했어요. 같은 브라우저에서만 불러올 수 있어요.")}catch(e){say("이 환경에서는 저장이 막혀 있어요. 텍스트로 내보내기를 이용해 주세요.")}};
+$("#load").onclick=()=>{try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(!s){say("저장된 지도안이 없어요.");return}
+ $("#topic").value=s.topic;$("#total").value=s.total;$("#std").value=s.std;$("#goals").value=s.goals;acts=s.acts||[];rub=s.rub||[];drawActs();drawRub();say("불러왔어요.")}catch(e){say("불러오지 못했어요.")}};
+$("#txt").onclick=()=>{const s=snap(),t=[`[수업 주제] ${s.topic}`,`[총 시간] ${s.total}분`,`[성취기준] ${s.std}`,`[학습목표]\n${s.goals}`,`[활동]`,...acts.map(a=>`- ${a[0]} | ${a[1]} | ${a[2]}분 | 평가: ${a[3]}`),`[루브릭]`,...rub.map(r=>`- 기준: ${r[0]}\n  상: ${r[1]}\n  중: ${r[2]}\n  하: ${r[3]}`)].join("\n");
+ const e=$("#export");e.style.display="block";e.value=t;e.select();say("아래 텍스트를 복사해 한글·워드에 붙여 넣으세요.")};
+$("#prt").onclick=()=>{try{window.print()}catch(e){say("인쇄가 막혀 있어요. 텍스트로 내보내기를 이용해 주세요.")}};
+addRow();
+const LS=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return null}};
+const sha=async s=>{try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){return"p"+btoa(unescape(encodeURIComponent(s)))}};
+let mode="login";
+function setMode(m){mode=m;$("#nameW").style.display=m=="signup"?"block":"none";$("#tabL").className=m=="login"?"":"ghost";$("#tabS").className=m=="signup"?"":"ghost";$("#sub").textContent=m=="login"?"로그인":"회원가입";$("#amsg").textContent=""}
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{setMode(b.dataset.go);$("#authsec").scrollIntoView({behavior:"smooth"})});
+$("#tabL").onclick=()=>setMode("login");$("#tabS").onclick=()=>setMode("signup");
+function plans(){const L=LS(KEY)||[];$("#plans").innerHTML=L.length?L.map((p,i)=>`<option value="${i}">${esc(p.topic)} · ${p.at}</option>`).join(""):'<option value="">저장된 지도안 없음</option>'}
+function enter(u){KEY="nutri-coach-v2:"+(u?u.email:"guest");$("#intro").hidden=true;$("#gnb").hidden=true;$("#app").hidden=false;$("#who").textContent=u?`${u.name} 님, 안녕하세요`:"게스트 모드 · 저장은 이 브라우저에만 돼요";$("#logout").textContent=u?"로그아웃":"처음으로";window.scrollTo(0,0);plans()}
+document.querySelectorAll(".guest").forEach(b=>b.onclick=()=>enter(null));
+$("#logout").onclick=()=>{LS("nutri-session",null);$("#app").hidden=true;$("#intro").hidden=false;$("#gnb").hidden=false;window.scrollTo(0,0)};
+$("#go").onclick=async()=>{const email=$("#em").value.trim().toLowerCase(),pw=$("#pw").value,name=$("#nm").value.trim(),m=$("#amsg");
+ if(!/^\S+@\S+\.\S+$/.test(email)){m.textContent="이메일 형식을 확인해 주세요.";return}
+ if(pw.length<6){m.textContent="비밀번호는 6자 이상으로 입력해 주세요.";return}
+ const users=LS("nutri-users")||{},h=await sha(email+":"+pw);
+ if(mode=="signup"){if(!name){m.textContent="이름(닉네임)을 입력해 주세요.";return}if(users[email]){m.textContent="이미 가입된 이메일이에요. 로그인해 주세요.";return}users[email]={name,h};if(!LS("nutri-users",users)){m.textContent="이 환경에서는 회원 정보를 저장할 수 없어요. 게스트로 체험해 주세요.";return}}
+ else{const u=users[email];if(!u||u.h!==h){m.textContent="이메일 또는 비밀번호가 맞지 않아요.";return}}
+ LS("nutri-session",email);$("#pw").value="";enter({email,name:users[email].name})};
+$("#save").onclick=()=>{const s=snap();s.topic=s.topic.trim()||"제목 없음";s.at=new Date().toLocaleDateString("ko-KR");const L=LS(KEY)||[],i=L.findIndex(p=>p.topic==s.topic);i>=0?L[i]=s:L.unshift(s);say(LS(KEY,L)?`“${s.topic}” 저장했어요.`:"이 환경에서는 저장이 막혀 있어요. 텍스트로 내보내기를 이용해 주세요.");plans()};
+$("#load").onclick=()=>{const p=(LS(KEY)||[])[$("#plans").value];if(!p){say("불러올 지도안이 없어요.");return}$("#topic").value=p.topic;$("#total").value=p.total;$("#std").value=p.std;$("#goals").value=p.goals;acts=p.acts||[];rub=p.rub||[];drawActs();drawRub();say("불러왔어요.")};
+$("#del").onclick=()=>{const L=LS(KEY)||[],i=$("#plans").value;if(i===""||!L[i])return;const t=L[i].topic;L.splice(i,1);LS(KEY,L);plans();say(`“${t}”을(를) 삭제했어요.`)};
+const setFs=v=>{document.documentElement.style.fontSize=v+"px";LS("nutri-fs",v)};
+document.querySelectorAll("[data-fs]").forEach(b=>b.onclick=()=>setFs(b.dataset.fs));
+{const f=LS("nutri-fs");if(f)setFs(f)}
+document.querySelectorAll("[data-sc]").forEach(b=>b.onclick=()=>$(b.dataset.sc).scrollIntoView({behavior:"smooth"}));
+document.querySelectorAll(".chips button").forEach(b=>b.onclick=()=>{$("#q").value=b.dataset.q});
+const goQ=()=>{const t=$("#q").value.trim();enter(null);if(t)$("#topic").value=t};
+$("#qgo").onclick=goQ;$("#q").addEventListener("keydown",e=>{if(e.key==="Enter")goQ()});
+const se=LS("nutri-session"),us=LS("nutri-users")||{};if(se&&us[se])enter({email:se,name:us[se].name});
+</script>
+<div id="chatbot-root" class="noprint"></div>
+<script type="module" src="/src/main.tsx"></script>
+</body>
+</html>
